@@ -1,0 +1,93 @@
+11. Basic Express Server (Port 3000, Returns “Hello World”)
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send("Hello World");
+});
+
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
+
+
+
+
+12. REST API Endpoint Returning JSON Message
+
+Example endpoint: /api/message
+
+const express = require('express');
+const app = express();
+
+app.get('/api/message', (req, res) => {
+  res.json({ message: "This is a JSON response" });
+});
+
+app.listen(3000, () => {
+  console.log("API running on port 3000");
+});
+
+
+
+13. Connect Node.js to MongoDB using Mongoose
+const mongoose = require("mongoose");
+
+mongoose.connect("mongodb://127.0.0.1:27017/mydb")
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
+
+
+
+
+14. Create User Schema + Insert a New User
+const mongoose = require("mongoose");
+
+
+const UserSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  age: Number
+});
+
+
+const User = mongoose.model("User", UserSchema);
+
+
+const newUser = new User({
+  name: "John Doe",
+  email: "john@gmail.com",
+  age: 25
+});
+
+newUser.save()
+  .then(() => console.log("User inserted"))
+  .catch(err => console.log(err));
+
+
+
+
+
+
+15. API Endpoint to Fetch & Display All Users
+const express = require("express");
+const mongoose = require("mongoose");
+
+const app = express();
+
+mongoose.connect("mongodb://127.0.0.1:27017/mydb");
+
+const UserSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  age: Number
+});
+const User = mongoose.model("User", UserSchema);
+
+
+app.get("/users", async (req, res) => {
+  const users = await User.find();
+  res.json(users);
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));

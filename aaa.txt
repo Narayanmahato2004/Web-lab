@@ -1,0 +1,152 @@
+1. Simple Registration Form (Name, Email, Password + Submit)
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+</head>
+<body>
+<h2>Registration Form</h2>
+
+<form>
+  <label>Name:</label>
+  <input type="text" required><br><br>
+
+  <label>Email:</label>
+  <input type="email" required><br><br>
+
+  <label>Password:</label>
+  <input type="password" required><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
+
+
+
+
+2. Basic Calculator (Add, Subtract, Multiply, Divide)
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Calculator</h2>
+
+<input id="num1" type="number" placeholder="First Number">
+<input id="num2" type="number" placeholder="Second Number"><br><br>
+
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calc(op) {
+  let a = parseFloat(document.getElementById("num1").value);
+  let b = parseFloat(document.getElementById("num2").value);
+  let r;
+
+  if (op === '+') r = a + b;
+  if (op === '-') r = a - b;
+  if (op === '*') r = a * b;
+  if (op === '/') r = b !== 0 ? a / b : "Cannot divide by zero";
+
+  document.getElementById("result").innerText = "Result: " + r;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+3. Responsive Navigation Bar (Home, About, Contact)
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+nav {
+  background: #333;
+  padding: 10px;
+}
+nav a {
+  color: white;
+  padding: 14px;
+  text-decoration: none;
+  display: inline-block;
+}
+nav a:hover {
+  background: #555;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    display: block;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</nav>
+
+</body>
+</html>
+
+
+
+
+4. Webpage That Changes Background Color on Button Click
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="changeColor()">Change Background</button>
+
+<script>
+function changeColor() {
+  const colors = ["red", "blue", "green", "yellow", "purple", "pink"];
+  document.body.style.background = 
+      colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+5. Display Current Time & Update Every Second
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2 id="clock"></h2>
+
+<script>
+function showTime() {
+  const time = new Date().toLocaleTimeString();
+  document.getElementById("clock").innerText = time;
+}
+
+setInterval(showTime, 1000);
+showTime();
+</script>
+
+</body>
+</html>
+
+
+
+
+
